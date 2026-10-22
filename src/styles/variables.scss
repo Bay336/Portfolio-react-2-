@@ -1,0 +1,38 @@
+@use './helpers' as *;
+
+:root {
+  --color-background:   #2b699c;
+  --color-background2:  #6e8cd8;
+  --color-accent:       #b3560f;
+  --color-title:        #61dafb; 
+  --color-subtitle:     #aaaaaa;
+  --color-bg:           #ffffff;
+  --color-black:        #242424;
+ 
+  --box-shadow:  0px 3px 15px rgba(0, 0, 0, 0.8);
+
+  --border: var(--border-width-m) solid var(--color-accent);
+ --border-radius-l: 12px;
+
+/*
+  --border-width-xl: 6px;
+  --border-width-l: 4px;
+  --border-width-m: 2px;
+  --border-width-s: 1px;
+  --border-radius-m: 8px;
+  --border-radius: 8px;
+  --border-radius-xs: 6px;
+  --border-radius-xxs: 5px;
+  --border-radius-xxxs: 4px;
+*/
+  --font-family-base: 'Inter';
+
+  $container-desktop-width: 1152;
+  $container-laptop-width: 1080;
+
+  --container-width: #{fluid($container-desktop-width, $container-laptop-width)};
+  --container-padding-x: 16px;
+
+
+  --transition-duration: 0.3s;
+}

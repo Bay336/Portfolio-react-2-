@@ -1,0 +1,107 @@
+@use 'helpers' as *;
+
+// 1. Добавляем глобальный сброс отступов для ВСЕХ элементов на сайте
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Чтобы паддинги не раздували блоки в ширину */
+}
+
+html {
+  // Добавляем жесткое ограничение ширины и скрываем горизонтальный скролл
+  max-width: 100%;
+  overflow-x: hidden; 
+
+  &.is-lock {
+    overflow: hidden;
+  }
+}
+
+body {
+  @include fluid-text(18, 14);
+
+  max-width: 100%;     /* Фиксируем максимальную ширину */
+  height: 100vh;
+  overflow-x: hidden;  /* Прячем всё, что пытается вылезти вправо */
+  font-family: var(--font-family-base), sans-serif;
+  background-image:   linear-gradient(to right, rgba(7, 7, 7, 0.774), rgba(57, 117, 207, 0.589)),
+  url(../assets/images/bg-home.jpeg);
+  background-size: cover;
+  background-repeat: no-repeat;
+
+
+  color: var(--color-title);
+  line-height: 1.5;
+}
+
+
+h1,
+.h1 {
+  @include fluid-text(48, 28);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: 700;
+  line-height: 1.0;
+  color: #61dafb;
+}
+
+h2,
+.h2 {
+  @include fluid-text(38, 24);
+  font-size: to-ren(36);
+  font-weight: 600;
+  
+}
+
+h3,
+.h3 {
+  @include fluid-text(20, 18);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: 400;
+  color: var(--color-subtitle);
+}
+
+h4,
+.h4 {
+  @include fluid-text(18, 16);
+
+  font-weight: 400;
+}
+
+h5,
+.h5 {
+  @include fluid-text(22, 18);
+
+  font-weight: 400;
+}
+
+h6,
+.h6 {
+  @include fluid-text(20, 16);
+
+  font-weight: 400;
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+  transition-duration: var(--transition-duration);
+}
+
+a {
+  
+  text-decoration: none;
+  @include hover {
+  }
+
+  &[class] {
+    text-decoration: none;
+  }
+}
+
+:focus-visible {
+  @include focus-visible;
+}

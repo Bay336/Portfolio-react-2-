@@ -1,0 +1,16 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+.logo {
+  width: fluid(100, 116);
+    // Вызов миксина с передачей нужных цветов
+  @include gradient-overlay(linear-gradient(to right, #f08e0e, #e2795f));
+  flex: 0 0 auto; // не сжимаем логотип
+
+   &__img {
+    display: block;
+    max-width: to-rem(40);
+    border-radius: to-rem(10);
+    cursor: pointer;
+   }
+}

@@ -1,0 +1,114 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+.contacts {
+  padding: to-rem(100) 0;
+ 
+
+  &__content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  &__title {
+    margin-bottom: to-rem(10);
+    color: var(--color-accent);
+  }
+
+  &__subtitle {
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  &__inner {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+
+    // Адаптивность: на мобильных экранах блоки встанут друг под друга
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 30px;
+    }
+  }
+
+  &__form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease;
+
+     &::placeholder {  
+       color: #1b7aa0;   // Вариант со звёздочкой прямо внутри подсказки (placeholder)
+      }
+
+       // Стиль для обязательного поля (пока оно не заполнено и не в фокусе)
+  &:required {
+    border-left: 3px solid var(--color-accent); // Выделение левой границы красным цветом
+  }
+
+    &:focus {
+      border-color: #007bff; // Синяя рамка при фокусе
+    }
+  }
+
+  &__textarea {
+    min-height: 120px;
+    resize: vertical; // Разрешаем растягивать только по высоте
+  }
+
+  &__button {
+   
+    &:hover {
+      background-color: var(--color-accent); // Темнеет при наведении
+    }
+  }
+
+  &__success {
+    color: var((--color-title));
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 500;
+  }
+
+  &__socials {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    h3 {
+      margin-bottom: 8px;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    color: var(--color-subtitle);
+    text-decoration: none;
+    font-size: 16px;
+    width: fit-content;
+    transition: color 0.3s ease, transform 0.2s ease;
+
+    &:hover {
+      color: var(--color-accent);
+      transform: translateX(4px); // Небольшой сдвиг вправо при наведении
+    }
+  }
+}

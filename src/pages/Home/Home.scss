@@ -1,0 +1,35 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+// Правильно: селектор совпадает с className="home" из вашего JSX
+.home {
+
+  &__content{
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    margin-top: to-rem(210);
+    padding: 0 to-rem(20);
+    text-align: center;
+
+    @include mobile-s {
+      margin: to-rem(55);
+      font-size: to-rem(16);
+    }
+  }
+
+  &__subtitle {
+  margin: to-rem(60);
+  color: var(--color-subtitle);
+  max-width: to-rem(780);
+
+    @include mobile-s {
+      margin: to-rem(20);
+      font-size: to-rem(16);
+    }
+
+}
+
+}
+
+

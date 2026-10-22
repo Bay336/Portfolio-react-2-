@@ -1,0 +1,24 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  column-gap: to-rem(2);
+  margin-right: to-rem(8);
+  margin-bottom: to-rem(30);
+  padding: to-rem(12) to-rem(24);
+  font-size: to-rem(16);
+  
+  background-color: var(--color-title);
+  border: none;
+  border-radius: var(--border-radius-l);
+
+  a {
+    color: var(--color-black);
+  }
+  @include hover {
+    background-color: var(--color-bg);
+   
+  }
+}

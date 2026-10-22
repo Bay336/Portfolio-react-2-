@@ -1,0 +1,49 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+
+.skills {
+ &__content {
+  padding: to-rem(15);
+
+ }
+
+  &__btn {
+  text-align: center;
+   margin-bottom: to-rem(15);
+  }
+
+  &__group {
+    margin-bottom: to-rem(48);
+
+    &-category {
+      color: var(--color-accent);
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      gap: to-rem(16);
+    } 
+    &-name {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      &-risk {
+        flex: 1;
+        margin-left: to-rem(16);
+        height: to-rem(8);
+        background-color: var(--color-bg);
+        border-radius: to-rem(4);
+        overflow: hidden;
+      }
+
+      &-procent {
+        margin-left: to-rem(8);
+        font-size: to-rem(19);
+        color: var(--color-bg);
+      }
+  }
+}
