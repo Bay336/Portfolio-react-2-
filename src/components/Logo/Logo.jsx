@@ -1,7 +1,7 @@
 import './Logo.scss'
 import clsx from 'clsx'
 // 1. Импортируем изображение (укажи правильный путь к твоему файлу)
-import logoImg from '../../assets/images/favicon.jpg' 
+import logoImg from '../../assets/images/favicon.webp' 
 
 const Logo = (props) => {
   const {

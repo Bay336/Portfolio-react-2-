@@ -1,13 +1,13 @@
 import { useParams, Link } from 'react-router-dom';
 
 // 1. Импортируем все необходимые изображения
-import projectImg1_1 from '../../assets/images/pr-1.jpg';
+import projectImg1_1 from '../../assets/images/pr-1.webp';
 import projectImg1_2 from '../../assets/images/pr-1-2.webp'; // второе фото для 1-го проекта
 
 import projectImg2 from '../../assets/images/pr-2.webp';
-import projectImg3_1 from '../../assets/images/pr-3.jpg';
-import projectImg3_2 from '../../assets/images/pr-3-2.jpg';
-import projectImg3_3 from '../../assets/images/pr-3-3.jpg';
+import projectImg3_1 from '../../assets/images/pr-3.webp';
+import projectImg3_2 from '../../assets/images/pr-3-2.webp';
+import projectImg3_3 from '../../assets/images/pr-3-3.webp';
 import './ProjectDetail.scss'
 
 // 2. В моковых данных делаем поле images массивом
@@ -59,6 +59,7 @@ const ProjectDetail = () => {
             <div  className="project__content-img-wrapper" key={index}>
               <img 
                 src={imgUrl} 
+                loading="lazy" 
               />
             </div>
           ))}
