@@ -1,0 +1,22 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+.projects {
+ &__hero {
+       &-btnSecondary {
+            padding: to-rem(14) to-rem(20);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--color-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: to-rem(8);
+
+            &:hover { background-color: rgba(255, 255, 255, 0.1); }
+         }
+
+  }
+  
+}

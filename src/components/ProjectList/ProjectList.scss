@@ -1,0 +1,83 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+.projects {
+
+  &__content {
+
+     &-grid {
+        $card: &;  // Запоминаем текущий селектор (например, .projects__card)
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: to-rem(20);
+        margin-top: to-rem(50);
+     }
+
+     &-card{
+        overflow: hidden;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%; // 🌟 ГЛАВНОЕ: заставляем карточку занимать 100% высоты grid-ячейки
+        border-radius: var(--border-radius);
+        
+           &-thumb {
+             position: relative;
+             overflow: hidden;
+             aspect-ratio: 16 / 10;
+            flex-shrink: 0; // Запрещаем картинке сжиматься
+              //эффект увелечении картинки при наведении
+                 img {
+                   width: 100%; height: 100%;
+                   object-fit: cover;
+                   transition: transform 0.55s ease;
+                  }
+                  &::after {
+                     content: "";
+                     position: absolute;
+                     inset: 0;
+                     background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 20, 0.75));
+                  }
+                 // Ховер прописываем прямо здесь, ссылаясь на класс карточки выше
+                 .projects__card:hover & img { 
+                    transform: scale(1.08);
+                   }
+           }
+
+           &-body {
+             display: flex;
+             flex-direction: column;
+             align-items: center;
+             gap: to-rem(10);
+             padding: to-rem(15);
+             background-color: var(--color-black);
+             flex-grow: 1; // 🌟 Заставляет текстовый блок занимать всё оставшееся пространство карточки
+           }
+
+           &-subtitle {
+            
+           // Теперь этот блок автоматически растягивается и прижимает ссылку "Подробнее" к самому низу
+             flex-grow: 1; 
+             margin-bottom: to-rem(15); // Небольшой отступ до ссылки
+           }
+
+           &-link {
+            display: inline-flex;
+            align-items: center;
+            gap: to-rem(8);
+            margin-top: auto;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+           }
+       
+      }
+  
+   }
+
+         &-link .arrow { transition: transform 0.3s ease; }
+         &-link:hover .arrow { transform: translateX(6px); }
+  }   
+
+

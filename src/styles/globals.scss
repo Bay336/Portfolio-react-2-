@@ -18,15 +18,17 @@ html {
 }
 
 body {
-  @include fluid-text(18, 14);
+  @include fluid-text(16, 14);
 
   max-width: 100%;     /* Фиксируем максимальную ширину */
   height: 100vh;
   overflow-x: hidden;  /* Прячем всё, что пытается вылезти вправо */
   font-family: var(--font-family-base), sans-serif;
+  letter-spacing: 1.2px; /* Фиксированное расстояние между буквами */
   background-image:   linear-gradient(to right, rgba(7, 7, 7, 0.774), rgba(57, 117, 207, 0.589)),
-  url(../assets/images/bg-home.webp);
+  url(../assets/images/bg-home-2.webp);
   background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 
 
@@ -41,7 +43,7 @@ h1,
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   font-weight: 700;
   line-height: 1.0;
-  color: #61dafb;
+  color: var(--color-accent);
 }
 
 h2,
@@ -92,7 +94,7 @@ svg * {
 }
 
 a {
-  
+  color: var(--color-title);
   text-decoration: none;
   @include hover {
   }

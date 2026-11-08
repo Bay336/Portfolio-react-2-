@@ -1,19 +1,20 @@
-import './Logo.scss'
+import { Link } from 'react-router-dom';
 import clsx from 'clsx'
 // 1. Импортируем изображение (укажи правильный путь к твоему файлу)
-import logoImg from '../../assets/images/favicon.webp' 
+import logoImg from '../../assets/images/logo.webp' 
+import './Logo.scss'
+
 
 const Logo = (props) => {
   const {
     className,
     title = 'Логотип',
-    
   } = props
 
   return (
-    <a
+    <Link
       className={clsx('logo', className)}
-      href="/"
+      to="/"
       title={title}
       aria-label={title}
     >
@@ -24,7 +25,7 @@ const Logo = (props) => {
         alt={`Логотип компании ${title}`} 
         loading="lazy" 
       />
-    </a>
+    </Link>
   )
 }
 

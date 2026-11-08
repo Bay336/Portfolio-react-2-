@@ -6,7 +6,7 @@
 
   margin-top: 1rem;
   display: flex;
-  gap: to-rem(5); // Расстояние между иконками
+  gap: to-rem(10); // Расстояние между иконками
 
   &__link {
     transition: opacity 0.2s ease;
@@ -20,5 +20,16 @@
     width: 34px;  // Фиксированная ширина иконок
     height: 34px; // Фиксированная высота иконок
     display: block;
+
+    color: var(--color-title); // Цвет иконок можно менять через color!
+    transition: filter 0.3s ease, color 0.3s ease;
+
+    // Тень по контуру SVG
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5));
+
+    &:hover {
+      color: var(--color-accent); // Цвет при наведении
+      filter: drop-shadow(0px 4px 8px rgba(0, 123, 255, 0.4)); // Тень становится глубже и под цвет ссылки
   }
+}
 }

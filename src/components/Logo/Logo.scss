@@ -3,14 +3,16 @@
 
 .logo {
   width: fluid(100, 116);
-    // Вызов миксина с передачей нужных цветов
-  @include gradient-overlay(linear-gradient(to right, #f08e0e, #e2795f));
+
   flex: 0 0 auto; // не сжимаем логотип
 
    &__img {
     display: block;
-    max-width: to-rem(40);
+    max-width: to-rem(60);
     border-radius: to-rem(10);
+    border: solid 1px var(--color-title);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     cursor: pointer;
+    
    }
 }

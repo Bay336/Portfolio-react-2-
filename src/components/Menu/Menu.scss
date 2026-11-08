@@ -18,12 +18,12 @@ position: relative;
     @include mobile {
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: to-rem(20);
     }
   }
 
   &__item {
-    margin-right: 20px;
+    margin-right: to-rem(20);
 
     @include mobile {
       margin-right: 0;
@@ -33,10 +33,10 @@ position: relative;
   &__link {
     text-decoration: none;
     color: var(--color-title);
-    font-size: 16px;
+    font-size: to-rem(16);
 
     @include mobile {
-      font-size: 22px;
+      font-size: to-rem(22);
     }
 
     &--active {
