@@ -55,8 +55,8 @@ projects:  [
     ],
     role: "Frontend Developer",
     stack: ["React", "Vite", "SCSS", "CMS", "BEM"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
+    liveUrl: "https://portfoliovadim.netlify.app",
+    githubUrl: "https://github.com/Bay336",
   },
   {
     id: 2,
@@ -75,8 +75,8 @@ projects:  [
     ],
     role: "Frontend Developer",
     stack: ["React", "Vite", "SCSS", "CMS", "BEM"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
+    liveUrl: "https://zesty-cassata-1f2e41.netlify.app",
+    githubUrl: "https://github.com/Bay336",
   },
   {
     id: 3,
