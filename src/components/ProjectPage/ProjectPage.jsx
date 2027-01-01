@@ -6,11 +6,10 @@ import imgPr3 from '../../assets/images/projects/pr-3.webp'
 import imgPr4 from '../../assets/images/projects/pr-4.webp' 
 import ProjectInfo from '../ProjectInfo/ProjectInfo';
 import BtnGitHub from '../btnGitHub/BtnGitHab';
-// ИМПОРТ: Подтягиваем обновленный массив из файла данных
-import siteData from '../../siteData.js'; 
+import { projectPageData } from './projectPageData';
 
 import './ProjectPage.scss';
-const projects = siteData.projects; 
+const projects = projectPageData; 
 
 const imagePr = [
   imgPr1,
@@ -33,8 +32,7 @@ const ResultItem = ({ title, desc }) => (
 const ProjectPage = () => {
   const { slug } = useParams();
 
-  
-  const project = projects.find(p => p.slug === slug);
+  const project = projectPageData.find((p) => p.slug === slug);
 
   if (!project) {
     return (

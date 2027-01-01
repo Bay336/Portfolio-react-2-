@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import Header from '../../components/Header/Header';
-import siteData from '../../siteData';
+import { skillsData } from './skillsData';
 import './Skills.scss';
 
 const BAR_DURATION = 1200;
 const STAGGER_STEP = 100;
 
-/* Точное совпадение с CSS cubic-bezier(0.22, 1, 0.36, 1) */
 const easeOutQuintApprox = (t) => 1 - Math.pow(1 - t, 3.6);
 
 const SkillPercent = ({ target, delay, active }) => {
@@ -51,7 +50,6 @@ const Skills = () => {
   const [showDetails, setShowDetails] = useState(true);
   const [visibleGroups, setVisibleGroups] = useState({});
   const groupRefs = useRef([]);
-  const skillsList = siteData.skillsData || [];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -74,7 +72,7 @@ const Skills = () => {
     });
 
     return () => observer.disconnect();
-  }, [skillsList.length]);
+  }, []);
 
   return (
     <div className="skills">
@@ -92,7 +90,7 @@ const Skills = () => {
           </button>
         </div>
 
-        {skillsList.map((group, idx) => {
+        {skillsData.map((group, idx) => {
           const isVisible = Boolean(visibleGroups[idx]);
 
           return (
@@ -137,5 +135,6 @@ const Skills = () => {
 };
 
 export default Skills;
+
 
 

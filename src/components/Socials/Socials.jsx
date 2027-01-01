@@ -2,12 +2,12 @@ import './Socials.scss'
 import { VscGithub } from "react-icons/vsc";
 import { LiaVk } from "react-icons/lia";
 import { LuMail } from "react-icons/lu";
-// ИМПОРТ: Подключаем централизованный файл данных
-import siteData from '../../siteData'; 
+import { socialsData } from './socialsData';
+
 
 const Socials = () => {
   // Достаем актуальные ссылки из объекта socials
-  const { vk, github, mail } = siteData.socials;
+  const { vk, github, mail } = socialsData;
 
   // Динамически формируем массив данных, сохраняя компоненты иконок
   const socialLinks = [

@@ -1,8 +1,9 @@
 import { useState, useRef } from 'react';
 import Header from '../../components/Header/Header';
-import siteData from '../../siteData';
+import { contactsData } from './contactsData';
 
 import './Contacts.scss';
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -18,7 +19,7 @@ export default function Contact() {
   const mountTimeRef = useRef(Date.now());
 
   // Извлекаем контакты из общего файла данных
-  const { email, emailText, telegram, github } = siteData.contacts;
+  const { email, emailText, telegram, github } = contactsData;
 
   const handleChange =  (e) => {
     const { name, value, type, checked } = e.target;
