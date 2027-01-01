@@ -97,7 +97,7 @@
     border-radius: to-rem(20);
     padding: to-rem(28);
     transition:
-      background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
       border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
       box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -126,7 +126,7 @@
     font-size: to-rem(14);
     font-family: inherit;
     outline: none;
-    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 
     &::placeholder {
       color: var(--text-muted, #64748b);
@@ -219,7 +219,7 @@
     font-weight: 500;
     transition:
       color 0.3s ease,
-      background 0.3s ease,
+      background-color 0.3s ease,
       border-color 0.3s ease,
       transform 0.2s ease;
 

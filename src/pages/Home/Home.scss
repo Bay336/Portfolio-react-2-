@@ -178,7 +178,7 @@
     font-size: to-rem(14);
     font-weight: 500;
     text-decoration: none;
-    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 
     &:hover {
       border-color: #7c3aed;

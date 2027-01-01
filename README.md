@@ -1,207 +1,166 @@
-# React + Vite
-# Для работы устанвливаем пакеты :
-    --- npm install
-    --- npm install -D sass
-    --- npm list react react-dom
-    --- npm install react-error-boundary
-    --- npm install react-router-dom
-    --- npm install clsx
-    --- npm install -D @a1rth/css-normalize  // на усматрение
+# Portfolio (React + Vite + SCSS)
 
+Персональное портфолио на React, Vite и SCSS с тёмной стеклянной темой, переливающимся градиентным фоном, плавными анимациями и раздельными файлами данных для каждого раздела.
 
+## Структура проекта
 
-###### ======= Для страници 404:
-  в файле App.jsx  ===
-1. Устанавливаем библтоьеку:
-      npm install react-error-boundary
-2. Импортируем:
-      import { ErrorBoundary } from 'react-error-boundary';
-3. Назначаем функциюи оброчиваем приложение в <ErrorBoundary></ErrorBoundary>:
+Portfolio-react-2-/
+├── public/
+│   └── _redirects                  # Правило SPA-роутинга для Netlify
+├── src/
+│   ├── assets/
+│   │   └── images/                 # Локальные превью проектов (.webp)
+│   ├── components/
+│   │   ├── BtnGitHub/
+│   │   │   ├── BtnGitHub.jsx
+│   │   │   └── BtnGitHub.scss
+│   │   ├── Button/
+│   │   │   ├── Button.jsx
+│   │   │   ├── Button.scss
+│   │   │   └── index.js
+│   │   ├── CallbackModal/
+│   │   │   ├── CallbackModal.jsx
+│   │   │   └── CallbackModal.scss
+│   │   ├── Footer/
+│   │   │   ├── Footer.jsx
+│   │   │   └── Footer.scss
+│   │   ├── Header/
+│   │   │   ├── Header.jsx
+│   │   │   └── Header.scss
+│   │   ├── Logo/
+│   │   │   ├── Logo.jsx
+│   │   │   └── Logo.scss
+│   │   ├── Menu/
+│   │   │   ├── Menu.jsx
+│   │   │   └── Menu.scss
+│   │   ├── ProjectInfo/
+│   │   │   ├── ProjectInfo.jsx
+│   │   │   └── ProjectInfo.scss
+│   │   ├── ProjectList/
+│   │   │   ├── ProjectList.jsx
+│   │   │   ├── ProjectList.scss
+│   │   │   └── projectListData.js  # Данные сетки карточек проектов
+│   │   ├── ProjectPage/
+│   │   │   ├── ProjectPage.jsx
+│   │   │   ├── ProjectPage.scss
+│   │   │   └── projectPageData.js  # Подробные данные страниц проектов
+│   │   └── Socials/
+│   │       ├── Socials.jsx
+│   │       ├── Socials.scss
+│   │       └── socialsData.js      # Ссылки на соцсети и почту
+│   ├── hooks/
+│   │   ├── useReveal.js
+│   │   └── useTilt.js
+│   ├── pages/
+│   │   ├── Contacts/
+│   │   │   ├── Contacts.jsx
+│   │   │   ├── Contacts.scss
+│   │   │   └── contactsData.js     # Данные страницы контактов
+│   │   ├── Home/
+│   │   │   ├── Home.jsx
+│   │   │   ├── Home.scss
+│   │   │   └── homeData.js         # Тексты и бейдж главной страницы
+│   │   ├── NotFound/
+│   │   │   ├── NotFound.jsx
+│   │   │   └── NotFound.scss
+│   │   └── Skills/
+│   │       ├── Skills.jsx
+│   │       ├── Skills.scss
+│   │       └── skillsData.js       # Категории и уровни навыков
+│   ├── styles/
+│   │   ├── helpers/                # Миксины и функции (fluid, to-rem, hover)
+│   │   ├── globals.scss            # Базовые стили, сетка и анимация фона
+│   │   ├── imported.css            # Дополнительные стили и утилиты
+│   │   ├── index.js                # Единая точка подключения стилей
+│   │   └── variables.scss          # Цветовые переменные и градиенты
+│   ├── App.jsx                     # Маршруты, ErrorBoundary и общий Footer
+│   ├── App.scss
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+Используйте код с осторожностью
 
-      function ErrorFallback({ error }) {
-        return (
-          <div role="alert" style={{ padding: '20px', color: 'red' }}>
-            <h2>Что-то пошло не так в интерфейсе:</h2>
-            <pre>{error.message}</pre>
-          </div>
-        );
+=======================================
+Установка пакетов
 
-      const App() {
-        return (
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <BrowserRouter>
-              <Routes>
-                {/* Ваши маршруты */}
-              </Routes>
-            </BrowserRouter>
-          </ErrorBoundary>
-        );
-      }
-=========================================
+npm install
+npm install -D sass
+npm install react-router-dom react-error-boundary clsx react-icons
+Используйте код с осторожностью.
 
-# Использование ИКОНОК В REACT:
+Дополнительно при необходимости:
 
-💻 Альтернатива для React: готовые пакеты компонентов (Без скачивания файлов)
-Чтобы не захламлять проект файлами картинок, в мире React принято устанавливать иконки в виде готовых npm-пакетов. Вы просто пишете одну команду в терминале и импортируете иконку как обычный тег.
+npm list react react-dom
+npm install -D @a1rth/css-normalize
+Используйте код с осторожностью.
+=============================
+Обработка ошибок интерфейса и страница 404
 
-Способ 1: Пакет react-icons (содержит GitHub, Telegram, Max)
-
-Самая популярная библиотека. В ней есть всё, кроме VK (так как библиотека зарубежная).
-1. Установка: npm i react-icons
-2. Использование в коде:
+В src/App.jsx приложение обёрнуто в ErrorBoundary из пакета react-error-boundary, а неизвестные маршруты (path="*") ведут на страницу NotFound:
 jsx
-import { FaGithub, FaTelegramPlane } from 'react-icons/fa' // Из раздела Font Awesome
-import { SiMax } from 'react-icons/si' // Из раздела Simple Icons
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ErrorBoundary } from 'react-error-boundary';
 
-// Внутри компонента:
+function ErrorFallback({ error }) {
+  return (
+    <div role="alert" style={{ padding: '20px', color: 'red' }}>
+      <h2>Что-то пошло не так в интерфейсе:</h2>
+      <pre>{error.message}</pre>
+    </div>
+  );
+}
+
+const App = () => (
+  <ErrorBoundary FallbackComponent={ErrorFallback}>
+    <BrowserRouter>
+      <Routes>
+        {/* Маршруты приложения */}
+      </Routes>
+    </BrowserRouter>
+  </ErrorBoundary>
+);
+==============================
+
+Иконки в React
+
+Вместо отдельных файлов картинок используются компоненты из react-icons:
+jsx
+import { FaGithub, FaTelegramPlane } from 'react-icons/fa';
+import { SiMax } from 'react-icons/si';
+
 <FaGithub size={24} />
 <FaTelegramPlane size={24} />
 <SiMax size={24} />
 
+=================================
+Оптимизация изображений
 
-=================== Заливка проекта на хостинг  Netlify
+1. Конвертируйте скриншоты в формат .webp (например, через Squoosh или TinyPNG) с шириной 1280–1920px и сохраните в src/assets/images/.
+2. Для карточек ниже первого экрана используйте loading="lazy" и заранее задавайте пропорции (aspect-ratio), чтобы вёрстка не прыгала при загрузке.
+3. Для главного изображения в верхней части страницы проекта задавайте приоритетную загрузку:
+jsx
+<img
+  src={imgUrl}
+  alt={`${project.title} скриншот ${index + 1}`}
+  loading={index === 0 ? 'eager' : 'lazy'}
+  fetchPriority={index === 0 ? 'high' : 'low'}
+/>
+===================================
+Сборка и деплой на Netlify
+Первая публикация через CLI
 
-Самый надежный способ: Деплой через Терминал (CLI)
-
-
-Шаг 1: Установка утилиты Netlify
-
-Откройте терминал в вашем проекте и установите официальный инструмент Netlify (это безопасно и бесплатно):
-bash
 npm install -g netlify-cli
-Используйте код с осторожностью.
-(Если на Mac/Linux выдает ошибку прав, добавьте sudo в начале: sudo npm install -g netlify-cli)
-
-Шаг 2: Авторизация
-
-Свяжите терминал с вашим аккаунтом. Введите команду:
-bash
 netlify login
-Используйте код с осторожностью.
-В браузере откроется вкладка. Нажмите Authorize (Разрешить).
-
-Шаг 3: Деплой
-
-Запустите команду публикации:
-bash
-netlify deploy --dir=dist
-Используйте код с осторожностью.
-Что вы увидите в терминале:
-1. У вас спросят: What would you like to do? Выберите стрелочками + Create & configure a new site и нажмите Enter.
-2. Выберите вашу команду (Team) и придумайте имя сайта (или просто нажмите Enter, чтобы сгенерировать случайное).
-3. Терминал загрузит файлы и выдаст строку Website URL. Кликните по ней!
-
-Если вы всё же хотите через браузер (Netlify Drop):
-
-Если CLI ставить не хочется, давайте проверим, что именно лежит в вашей папке dist. Откройте её на компьютере. Структура должна быть строго такой:
-text
-📂 dist
- ├── 📂 assets (внутри файлы .js и .css)
- ├── 📄 index.html (ОБЯЗАТЕЛЬНО ТУТ)
- └── 📄 _redirects
-Используйте код с осторожностью.
-Если у вас внутри dist создается еще одна папка (например, dist/Hause-React/index.html), это означает, что в файле package.json или vite.config.js закралась скрытая настройка.
-Какой путь у вас получился? Попробуйте метод с netlify deploy --dir=dist — он сразу покажет в терминале, если папка пуста или сборка прошла неверно. Какое сообщение выдал терминал?
-=====
-✖ Looking for projects connected to 'https://github.com/Bay336/Portfolio-react-2-' » Error: You don't have any projects yet. Run netlify sites:create to create a project.
-Эта ошибка в терминале возникает из-за того, что в конфигурации вашего проекта (скорее всего, в скрытой папке .netlify/) осталась привязка к вашему репозиторию GitHub, но на самом сервисе Netlify этот проект еще не был создан и зарегистрирован.
-Система ищет готовый проект на вашем аккаунте по ссылке репозитория и, не найдя его, прерывает операцию.
-Давайте выполним совет из ошибки и создадим проект с нуля прямо через консоль. Это займет всего три команды.
-
-Пошаговое решение в терминале:
-
-Шаг 1: Создаем сайт на Netlify
-Запустите команду создания нового проекта:
-bash
 netlify sites:create
-Используйте код с осторожностью.
-• Консоль спросит: «What would you like to do?» — выберите стрелочками Create & configure a new site.
-• Выберите вашу команду (Team) — обычно она там одна (ваш никнейм).
-• Системе можно задать имя сайта (например, my-portfolio-2026) или просто нажать Enter, чтобы хостинг присвоил случайное имя.
-Шаг 2: Делаем свежую сборку
-Убедимся, что папка dist обновлена и содержит актуальный код:
-bash
 npm run build
-Используйте код с осторожностью.
-Шаг 3: Выгружаем сайт в сеть
-Теперь запускаем деплой в созданную комнату:
-bash
 netlify deploy --dir=dist
-
-Терминал загрузит файлы и в самом конце выдаст вам Website Draft URL (ссылку для проверки).
-Если на ней всё отображается отлично, зафиксируйте результат и опубликуйте сайт на постоянную основу (в продакшн) финальной командой:
-bash
 netlify deploy --dir=dist --prod
 Используйте код с осторожностью.
-***************
-*****  //////  Что делать, если вы измените код в будущем?
+• Если команда netlify deploy сообщает, что репозиторий ещё не привязан к проекту на Netlify (You don't have any projects yet), сначала выполните netlify sites:create.
+• При ручной загрузке папки dist/ через Netlify Drop в её корне должны лежать index.html, _redirects и папка assets/ без лишней вложенной директории.
 
-Если вы внесёте изменения в проект (например, добавите новый проект или поменяете текст), вам достаточно будет выполнить всего две команды в терминале, чтобы обновить сайт в интернете:
-bash 
-     npm run build
-     netlify deploy --dir=dist --prod
-Используйте код с осторожностью.
-Сайт обновится за несколько секунд без прерывания его работы для пользователей.
+Обновление уже опубликованного сайта
 
-
-==================================
-
-
-Шаг 1: Конвертируйте картинки в формат WebP (Главный шаг)
-
-Современный формат WebP сжимает изображения на 30–50% лучше, чем JPG или PNG, вообще без потери качества.
-1. Возьмите ваши исходные картинки (pr-1.jpg, pr-2.jpg и т.д.).
-2. Перейдите на любой бесплатный онлайн-конвертер (например, TinyPNG или Squoosh).
-3. Сконвертируйте их в формат .webp.
-4. Дополнительно уменьшите их физический размер: для портфолио скриншотам не нужно разрешение 4К, вполне достаточно ширины в 1280–1920 пикселей.
-5. Замените старые тяжёлые .jpg файлы в папке src/assets/images/ на новые лёгкие .webp.
-Не забудьте обновить импорты в файле ProjectDetail.jsx:
-jsx
-import projectImg1_1 from '../../assets/images/pr-1.webp'; // Меняем расширение на .webp
-Используйте код с осторожностью.
-
-Шаг 2: Добавьте ленивую загрузку (loading="lazy")
-
-Чтобы браузер не тратил интернет-трафик на загрузку картинок, которые пользователь ещё даже не докрутил на экране, добавьте атрибут loading="lazy". Также очень важно указать атрибуты width и height или стили, чтобы страница не «прыгала» во время загрузки.
-Откройте ваш файл ProjectDetail.jsx и обновите тег <img>:
-jsx
-<img 
-  src={imgUrl} 
-  alt={`${project.title} скриншот ${index + 1}`} 
-  loading="lazy" // <-- Браузер начнет скачивать картинку только при приближении к ней
-  style={{ 
-    width: '100%', 
-    height: 'auto', 
-    aspectRatio: '16 / 9', // Задает пропорции заранее, предотвращая дерганье верстки
-    borderRadius: '8px', 
-    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-    objectFit: 'cover',
-    backgroundColor: '#eee' // Серый фон-заглушка, пока картинка скачивается
-  }} 
-/>
-Используйте код с осторожностью.
-
-Шаг 3: Предзагрузка важных картинок (Preload)
-
-Если картинка находится на самом верху детальной страницы проекта и пользователь должен увидеть её мгновенно, ленивую загрузку (lazy) для неё использовать нельзя. Наоборот, её нужно загрузить в первую очередь.
-Для самой первой (главной) картинки проекта в цикле .map можно сделать исключение:
-jsx
-{project.images.map((imgUrl, index) => (
-  <img 
-    key={index}
-    src={imgUrl} 
-    alt="Скриншот"
-    // Самую первую картинку загружаем мгновенно, остальные — лениво
-    loading={index === 0 ? "eager" : "lazy"} 
-    fetchpriority={index === 0 ? "high" : "low"}
-    style={{ width: '100%', height: 'auto' }}
-  />
-))}
-Используйте код с осторожностью.
-
-Шаг 4: Обновите сайт в сети
-
-После того как вы заменили изображения на .webp и добавили атрибуты в код, выполните стандартную пересборку и отправку:
-bash
 npm run build
 netlify deploy --dir=dist --prod
