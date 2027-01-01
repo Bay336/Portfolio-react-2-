@@ -1,0 +1,104 @@
+@use 'sass:math';
+@use '../../styles/helpers/' as *;
+
+.not-found {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: to-rem(480);
+  padding: to-rem(64) var(--container-padding-x, #{to-rem(16)});
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(
+    ellipse 420px 300px at 50% 50%,
+    rgba(236, 72, 153, 0.16),
+    transparent 70%
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: to-rem(-120);
+    right: to-rem(-80);
+    width: to-rem(440);
+    height: to-rem(440);
+    border-radius: 50%;
+    background: var(--primary, #7c3aed);
+    filter: blur(110px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: to-rem(-140);
+    left: to-rem(-100);
+    width: to-rem(420);
+    height: to-rem(420);
+    border-radius: 50%;
+    background: var(--accent, #06b6d4);
+    filter: blur(110px);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    max-width: to-rem(480);
+    width: 100%;
+    padding: to-rem(48) to-rem(32);
+    background: var(--bg-card, rgba(255, 255, 255, 0.03));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+    border-radius: to-rem(20);
+  }
+
+  &__code {
+    display: inline-block;
+    margin-bottom: to-rem(12);
+    font-family: var(--font-family-title), var(--font-family-base), sans-serif;
+    font-size: clamp(#{to-rem(64)}, 10vw, #{to-rem(112)});
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: var(--gradient-1, linear-gradient(135deg, #7c3aed, #06b6d4));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &__text {
+    margin: 0 0 to-rem(28);
+    font-size: to-rem(16);
+    line-height: 1.6;
+    color: var(--text-secondary, #94a3b8);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: to-rem(12) to-rem(28);
+    border-radius: to-rem(12);
+    background: var(--gradient-1, linear-gradient(135deg, #7c3aed, #06b6d4));
+    color: #ffffff;
+    font-size: to-rem(14);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    @include hover {
+      transform: translateY(#{to-rem(-2)});
+      box-shadow: 0 10px 40px rgba(124, 58, 237, 0.4);
+      color: #ffffff;
+    }
+  }
+}

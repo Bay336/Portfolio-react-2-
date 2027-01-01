@@ -1,15 +1,20 @@
-import { Link } from 'react-router-dom'; // <-- ОБЯЗАТЕЛЬНЫЙ ИМПОРТ
+import { Link } from 'react-router-dom';
+import './NotFound.scss';
 
 const NotFound = () => {
   return (
-    <div className="not-found" style={{ textAlign: 'center', padding: '50px 20px' }}>
-      <h1>404</h1>
-      <p>Ой! Страница, которую вы ищете, не существует.</p>
-      <Link to="/" style={{ color: '#007bff', textDecoration: 'underline' }}>
-        Вернуться на главную
-      </Link>
+    <div className="not-found">
+      <div className="not-found__card">
+        <h1 className="not-found__code">404</h1>
+        <p className="not-found__text">
+          Ой! Страница, которую вы ищете, не существует.
+        </p>
+        <Link to="/" className="not-found__link">
+          Вернуться на главную
+        </Link>
+      </div>
     </div>
+  );
+};
 
-  )
-}
-export default NotFound
+export default NotFound;

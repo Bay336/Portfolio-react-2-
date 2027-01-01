@@ -2,82 +2,138 @@
 @use '../../styles/helpers/' as *;
 
 .projects {
-
   &__content {
+    &-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: to-rem(24);
+      margin-top: to-rem(48);
+    }
 
-     &-grid {
-        $card: &;  // Запоминаем текущий селектор (например, .projects__card)
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-        gap: to-rem(20);
-        margin-top: to-rem(50);
-     }
+    &-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-card, rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+      border-radius: to-rem(20);
+      transition:
+        background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
-     &-card{
+      &:hover {
+        background: var(--bg-card-hover, rgba(255, 255, 255, 0.06));
+        border-color: var(--border-hover, rgba(124, 58, 237, 0.4));
+        transform: translateY(#{to-rem(-4)});
+        box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15);
+      }
+
+      &-thumb {
+        position: relative;
         overflow: hidden;
-        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        aspect-ratio: 16 / 10;
+        flex-shrink: 0;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        &::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 15, 0.9) 100%);
+          opacity: 0.35;
+          transition: opacity 0.4s ease;
+          pointer-events: none;
+        }
+      }
+
+      &:hover &-thumb {
+        img {
+          transform: scale(1.06);
+        }
+
+        &::after {
+          opacity: 1;
+        }
+      }
+
+      &-body {
         display: flex;
         flex-direction: column;
-        height: 100%; // 🌟 ГЛАВНОЕ: заставляем карточку занимать 100% высоты grid-ячейки
-        border-radius: var(--border-radius);
-        
-           &-thumb {
-             position: relative;
-             overflow: hidden;
-             aspect-ratio: 16 / 10;
-            flex-shrink: 0; // Запрещаем картинке сжиматься
-              //эффект увелечении картинки при наведении
-                 img {
-                   width: 100%; height: 100%;
-                   object-fit: cover;
-                   transition: transform 0.55s ease;
-                  }
-                  &::after {
-                     content: "";
-                     position: absolute;
-                     inset: 0;
-                     background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 20, 0.75));
-                  }
-                 // Ховер прописываем прямо здесь, ссылаясь на класс карточки выше
-                 .projects__card:hover & img { 
-                    transform: scale(1.08);
-                   }
-           }
+        align-items: center;
+        flex-grow: 1;
+        gap: to-rem(10);
+        padding: to-rem(22) to-rem(20);
+        background: transparent;
 
-           &-body {
-             display: flex;
-             flex-direction: column;
-             align-items: center;
-             gap: to-rem(10);
-             padding: to-rem(15);
-             background-color: var(--color-black);
-             flex-grow: 1; // 🌟 Заставляет текстовый блок занимать всё оставшееся пространство карточки
-           }
-
-           &-subtitle {
-            
-           // Теперь этот блок автоматически растягивается и прижимает ссылку "Подробнее" к самому низу
-             flex-grow: 1; 
-             margin-bottom: to-rem(15); // Небольшой отступ до ссылки
-           }
-
-           &-link {
-            display: inline-flex;
-            align-items: center;
-            gap: to-rem(8);
-            margin-top: auto;
-            color: var(--color-accent);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-           }
-       
+        h3 {
+          font-family: var(--font-family-title), var(--font-family-base), sans-serif;
+          font-size: to-rem(20);
+          font-weight: 600;
+          color: var(--text-primary, #f8fafc);
+        }
       }
-  
-   }
 
-         &-link .arrow { transition: transform 0.3s ease; }
-         &-link:hover .arrow { transform: translateX(6px); }
-  }   
+      &-subtitle {
+        flex-grow: 1;
+        margin-bottom: to-rem(14);
+        font-size: to-rem(14);
+        line-height: 1.6;
+        color: var(--text-secondary, #94a3b8);
+      }
 
+      &-link {
+        display: inline-flex;
+        align-items: center;
+        gap: to-rem(8);
+        margin-top: auto;
+        padding: to-rem(6) to-rem(16);
+        border-radius: to-rem(20);
+        background: rgba(124, 58, 237, 0.1);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        color: var(--primary-light, #a78bfa);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: to-rem(13);
+        transition:
+          background 0.3s ease,
+          border-color 0.3s ease,
+          color 0.3s ease;
 
+        .arrow {
+          display: inline-block;
+          transition: transform 0.3s ease;
+        }
+
+        &:hover {
+          background: rgba(124, 58, 237, 0.22);
+          border-color: rgba(124, 58, 237, 0.45);
+          color: #ffffff;
+
+          .arrow {
+            transform: translateX(5px);
+          }
+        }
+      }
+    }
+  }
+
+  &__card-subtitle {
+    flex-grow: 1;
+    margin-bottom: to-rem(14);
+    font-size: to-rem(14);
+    line-height: 1.6;
+    color: var(--text-secondary, #94a3b8);
+  }
+}

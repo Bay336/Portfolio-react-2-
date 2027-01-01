@@ -29,17 +29,22 @@ const gitHub = [
 
 
 const BtnGitHub = () => {
- const { slug } = useParams();
-const project = gitHub.find(p => p.slug === slug);
+  const { slug } = useParams();
+  const project = gitHub.find((p) => p.slug === slug);
+
+  if (!project?.githubUrl) return null;
 
   return (
-
-     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"  
-        className='projects__hero-btnSecondary'>
-                Исходный код GitHub
-      </a>
-
+    <a
+      href={project.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="projects__hero-btnSecondary"
+    >
+      Исходный код GitHub
+    </a>
   );
-}
+};
+
  
 export default BtnGitHub;

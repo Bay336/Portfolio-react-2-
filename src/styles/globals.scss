@@ -1,16 +1,15 @@
 @use 'helpers' as *;
 
-// 1. Добавляем глобальный сброс отступов для ВСЕХ элементов на сайте
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /* Чтобы паддинги не раздували блоки в ширину */
+  box-sizing: border-box;
 }
 
 html {
-  // Добавляем жесткое ограничение ширины и скрываем горизонтальный скролл
   max-width: 100%;
-  overflow-x: hidden; 
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 
   &.is-lock {
     overflow: hidden;
@@ -20,66 +19,95 @@ html {
 body {
   @include fluid-text(16, 14);
 
-  max-width: 100%;     /* Фиксируем максимальную ширину */
-  height: 100vh;
-  overflow-x: hidden;  /* Прячем всё, что пытается вылезти вправо */
+  position: relative;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
   font-family: var(--font-family-base), sans-serif;
-  letter-spacing: 1.2px; /* Фиксированное расстояние между буквами */
-  background-image:   linear-gradient(to right, rgba(7, 7, 7, 0.774), rgba(57, 117, 207, 0.589)),
-  url(../assets/images/bg-home-2.webp);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-
+  background-color: var(--color-background, #0a0a0f);
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
   color: var(--color-title);
-  line-height: 1.5;
+  line-height: 1.6;
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: -25%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.34), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.3), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.2), transparent 50%);
+    will-change: transform;
+    animation: body-gradient-flow 10s ease-in-out infinite alternate;
+  }
 }
 
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 3px;
+}
 
 h1,
 .h1 {
   @include fluid-text(48, 28);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-family-title), var(--font-family-base), sans-serif;
   font-weight: 700;
-  line-height: 1.0;
-  color: var(--color-accent);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-title);
 }
 
 h2,
 .h2 {
   @include fluid-text(38, 24);
-  font-size: to-ren(36);
-  font-weight: 600;
-  
+  font-family: var(--font-family-title), var(--font-family-base), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-title);
 }
 
 h3,
 .h3 {
   @include fluid-text(20, 18);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-subtitle);
 }
 
 h4,
 .h4 {
   @include fluid-text(18, 16);
-
   font-weight: 400;
 }
 
 h5,
 .h5 {
   @include fluid-text(22, 18);
-
   font-weight: 400;
 }
 
 h6,
 .h6 {
   @include fluid-text(20, 16);
-
   font-weight: 400;
 }
 
@@ -97,6 +125,7 @@ a {
   color: var(--color-title);
   text-decoration: none;
   @include hover {
+    color: var(--primary-light);
   }
 
   &[class] {
@@ -107,3 +136,57 @@ a {
 :focus-visible {
   @include focus-visible;
 }
+
+.home,
+.skills,
+.projects,
+.contacts,
+.not-found {
+  &::before {
+    will-change: transform, opacity;
+    animation: orb-drift-purple 14s ease-in-out infinite;
+  }
+
+  &::after {
+    will-change: transform, opacity;
+    animation: orb-drift-cyan 18s ease-in-out infinite;
+  }
+}
+
+@keyframes orb-drift-purple {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-36px, 28px, 0) scale(1.08);
+    opacity: 0.48;
+  }
+}
+
+@keyframes orb-drift-cyan {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(38px, -26px, 0) scale(1.07);
+    opacity: 0.44;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home,
+  .skills,
+  .projects,
+  .contacts,
+  .not-found {
+    &::before,
+    &::after {
+      animation: none;
+    }
+  }
+}
+

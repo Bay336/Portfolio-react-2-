@@ -1,35 +1,50 @@
-// Socials.scss
 @use 'sass:math';
 @use '../../styles/helpers/' as *;
 
 .socials {
-
-  margin-top: 1rem;
+  margin-top: 0;
   display: flex;
-  gap: to-rem(10); // Расстояние между иконками
+  align-items: center;
+  gap: to-rem(10);
 
   &__link {
-    transition: opacity 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: to-rem(40);
+    height: to-rem(40);
+    border-radius: to-rem(12);
+    background: var(--bg-card, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+    color: var(--text-secondary, #94a3b8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
 
     &:hover {
-      opacity: 0.7; // Эффект при наведении
+      background: rgba(124, 58, 237, 0.14);
+      border-color: var(--border-hover, rgba(124, 58, 237, 0.4));
+      color: var(--primary-light, #a78bfa);
+      transform: translateY(#{to-rem(-2)});
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.25);
     }
   }
 
   &__icon {
-    width: 34px;  // Фиксированная ширина иконок
-    height: 34px; // Фиксированная высота иконок
+    width: to-rem(20);
+    height: to-rem(20);
     display: block;
-
-    color: var(--color-title); // Цвет иконок можно менять через color!
+    color: currentColor;
     transition: filter 0.3s ease, color 0.3s ease;
 
-    // Тень по контуру SVG
-    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5));
-
-    &:hover {
-      color: var(--color-accent); // Цвет при наведении
-      filter: drop-shadow(0px 4px 8px rgba(0, 123, 255, 0.4)); // Тень становится глубже и под цвет ссылки
+    .socials__link:hover & {
+      filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.45));
+    }
   }
 }
-}
+

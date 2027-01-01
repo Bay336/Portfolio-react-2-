@@ -1,14 +1,141 @@
 @use 'sass:math';
 @use '../../styles/helpers/' as *;
 
-
 /* ---------- Projects ---------- */
 .projects {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 0 to-rem(64);
+  overflow: hidden;
   text-align: center;
-     h1 {
-       margin: to-rem(10);
-     }
+  background: radial-gradient(
+    ellipse 420px 300px at 50% 18%,
+    rgba(236, 72, 153, 0.16),
+    transparent 70%
+  );
+
+  > header,
+  > .header {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  > *:not(header):not(.header) {
+    position: relative;
+    z-index: 1;
+    padding-inline: var(--container-padding-x, #{to-rem(16)});
+  }
+
+  h1,
+  .h1 {
+    display: inline-block;
+    margin: to-rem(48) auto to-rem(16);
+    font-family: var(--font-family-title), var(--font-family-base), sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: var(--gradient-1, linear-gradient(135deg, #7c3aed, #06b6d4));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+
+  /* Фиолетовое пятно справа вверху */
+  &::before {
+    content: '';
+    position: absolute;
+    top: to-rem(-120);
+    right: to-rem(-80);
+    width: to-rem(460);
+    height: to-rem(460);
+    border-radius: 50%;
+    background: var(--primary, #7c3aed);
+    filter: blur(110px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Бирюзовое пятно слева внизу */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: to-rem(-140);
+    left: to-rem(-100);
+    width: to-rem(440);
+    height: to-rem(440);
+    border-radius: 50%;
+    background: var(--accent, #06b6d4);
+    filter: blur(110px);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Всё содержимое из <Outlet /> поверх фоновых пятен */
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1,
+  .h1 {
+    display: inline-block;
+    margin: to-rem(10) auto to-rem(32);
+    font-family: var(--font-family-title), var(--font-family-base), sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: var(--gradient-1, linear-gradient(135deg, #7c3aed, #06b6d4));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-card {
+    background: var(--bg-card, rgba(255, 255, 255, 0.03));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+    border-radius: to-rem(20);
+    transition:
+      background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background: var(--bg-card-hover, rgba(255, 255, 255, 0.06));
+      border-color: var(--border-hover, rgba(124, 58, 237, 0.4));
+      transform: translateY(#{to-rem(-4)});
+      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15);
+    }
+  }
+
+  .tag {
+    display: inline-block;
+    padding: to-rem(4) to-rem(12);
+    border-radius: to-rem(20);
+    font-size: to-rem(12);
+    font-weight: 500;
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    color: var(--primary-light, #a78bfa);
+    transition: background 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: rgba(124, 58, 237, 0.4);
+    }
+  }
+
+  @include mobile-s {
+    padding: to-rem(40) to-rem(16);
+  }
 }
+
 
 
 

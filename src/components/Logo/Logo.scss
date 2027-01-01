@@ -2,17 +2,30 @@
 @use '../../styles/helpers/' as *;
 
 .logo {
+  display: inline-flex;
+  align-items: center;
   width: fluid(100, 116);
+  flex: 0 0 auto;
 
-  flex: 0 0 auto; // не сжимаем логотип
-
-   &__img {
+  &__img {
     display: block;
     max-width: to-rem(60);
-    border-radius: to-rem(10);
-    border: solid 1px var(--color-title);
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    border-radius: to-rem(12);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
     cursor: pointer;
-    
-   }
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      border-color: var(--border-hover, rgba(124, 58, 237, 0.4));
+      box-shadow:
+        0 0 24px rgba(124, 58, 237, 0.35),
+        0 0 48px rgba(6, 182, 212, 0.15);
+      transform: translateY(#{to-rem(-2)});
+    }
+  }
 }
+
