@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
+import { sendEmail } from '../../utils/sendEmail';
 import './CallbackModal.scss';
 
 const CallbackModal = ({ isOpen, onClose }) => {
@@ -51,28 +52,19 @@ const CallbackModal = ({ isOpen, onClose }) => {
     setError(null);
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: '72082ef2-7056-4609-97bb-b259201c0794',
-          subject: 'Новая заявка на обратный звонок', // Тема письма, которое придет вам
-          ...formData,
-        }),
+      await sendEmail({
+        name: formData.name,
+        contact: formData.phone,
+        message: formData.comment,
+        source: 'Новая заявка на обратный звонок',
       });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setIsSubmitted(true);
-      } else {
-        throw new Error(data.message || 'Ошибка при отправке заявки');
-      }
+      setIsSubmitted(true);
     } catch (err) {
-      setError(err.message || 'Не удалось отправить заявку. Проверьте интернет и попробуйте снова.');
+      setError(
+        err?.text ||
+          err?.message ||
+          'Не удалось отправить заявку. Проверьте интернет и попробуйте снова.'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -169,4 +161,3 @@ const CallbackModal = ({ isOpen, onClose }) => {
 };
 
 export default CallbackModal;
-
