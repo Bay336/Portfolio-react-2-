@@ -6,7 +6,6 @@
 
 Portfolio-react-2-/
 ├── public/
-│   └── _redirects                  # Правило SPA-роутинга для Netlify
 ├── src/
 │   ├── assets/
 │   │   └── images/                 # Локальные превью проектов (.webp)
@@ -147,20 +146,11 @@ jsx
   fetchPriority={index === 0 ? 'high' : 'low'}
 />
 ===================================
-Сборка и деплой на Netlify
 Первая публикация через CLI
 
-npm install -g netlify-cli
-netlify login
-netlify sites:create
 npm run build
-netlify deploy --dir=dist
-netlify deploy --dir=dist --prod
 Используйте код с осторожностью.
-• Если команда netlify deploy сообщает, что репозиторий ещё не привязан к проекту на Netlify (You don't have any projects yet), сначала выполните netlify sites:create.
-• При ручной загрузке папки dist/ через Netlify Drop в её корне должны лежать index.html, _redirects и папка assets/ без лишней вложенной директории.
 
 Обновление уже опубликованного сайта
 
 npm run build
-netlify deploy --dir=dist --prod

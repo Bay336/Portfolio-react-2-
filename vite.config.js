@@ -7,5 +7,5 @@ export default defineConfig({
   css: {
     devSourcemap: true },// Включает карты кода SCSS для DevTools в режиме разработки
   base: '/', 
-  }// Для Netlify оставляем стандартный слэш
+  }
 )

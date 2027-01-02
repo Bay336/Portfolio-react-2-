@@ -17,7 +17,7 @@ export const projectPageData = [
     ],
     role: 'Frontend Developer',
     stack: ['React', 'Vite', 'SCSS', 'CMS', 'BEM'],
-    liveUrl: 'https://netlify.app',
+    liveUrl: 'https://v33311.ru',
     githubUrl: 'https://github.com',
   },
   {
