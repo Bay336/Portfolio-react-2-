@@ -17,7 +17,7 @@ export const projectPageData = [
     ],
     role: 'Frontend Developer',
     stack: ['React', 'Vite', 'SCSS', 'CMS', 'BEM'],
-    liveUrl: 'https://v33311.ru',
+    liveUrl: 'https://vadik.v33311.ru',
     githubUrl: 'https://github.com',
   },
   {
